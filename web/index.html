@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KuralPulse - Organizer dashboard</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="logo" id="logo"></span>KuralPulse</div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="campaigns" aria-selected="true">Campaigns</button>
+      <button role="tab" data-tab="metrics" aria-selected="false">Live metrics</button>
+      <button role="tab" data-tab="respondents" aria-selected="false">Respondents</button>
+      <button role="tab" data-tab="export" aria-selected="false">Export</button>
+      <button role="tab" data-tab="whatsapp" aria-selected="false">WhatsApp</button>
+    </nav>
+    <span class="spacer"></span>
+    <span class="chip info" id="provider" title="Telephony provider"></span>
+    <a class="btn small" href="/line" target="_blank" rel="noopener" style="text-decoration:none">Open phone line</a>
+    <button class="small" id="logout">Sign out</button>
+  </div>
+</header>
+<main class="wrap">
+  <div id="selector" class="row" style="margin-top:16px"></div>
+  <section id="view"></section>
+</main>
+<script src="/common.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

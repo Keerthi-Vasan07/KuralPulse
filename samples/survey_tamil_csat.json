@@ -1,0 +1,169 @@
+{
+  "title": "Customer satisfaction",
+  "org_name": "KuralPulse",
+  "languages": [
+    "ta",
+    "en",
+    "hi"
+  ],
+  "default_language": "ta",
+  "language_mode": "mixed",
+  "consent_script": {
+    "ta": "வணக்கம். இது எங்கள் சேவை பற்றிய ஒரு சிறிய கருத்துக்கணிப்பு அழைப்பு. இதற்கு சுமார் மூன்று நிமிடங்கள் ஆகும். உங்கள் பதில்கள் ரகசியமாக வைக்கப்படும்.",
+    "en": "Hello. This is a short survey call about our service. It takes about three minutes, and your answers are confidential.",
+    "hi": "नमस्ते। यह हमारी सेवा के बारे में एक छोटा सर्वे कॉल है। इसमें लगभग तीन मिनट लगेंगे और आपके जवाब गोपनीय रहेंगे।"
+  },
+  "whatsapp_followup": {
+    "ta": "மேலும் கருத்து இருந்தால் இந்த செய்திக்குப் பதிலளிக்கவும்.",
+    "en": "If you have more feedback, just reply to this message.",
+    "hi": "और सुझाव हों तो इस संदेश का जवाब दें।"
+  },
+  "settings": {
+    "max_retries": 2,
+    "listen_timeout": 6,
+    "confirm_mode": "always"
+  },
+  "questions": [
+    {
+      "id": "overall",
+      "type": "rating",
+      "scale_max": 5,
+      "text": {
+        "ta": "எங்கள் சேவையில் உங்கள் ஒட்டுமொத்த திருப்தி எவ்வளவு?",
+        "en": "Overall, how satisfied are you with our service?",
+        "hi": "हमारी सेवा से आप कुल मिलाकर कितने संतुष्ट हैं?"
+      },
+      "branch": [
+        {
+          "if": {
+            "op": "<=",
+            "value": 2
+          },
+          "goto": "problem"
+        },
+        {
+          "goto": "staff"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "type": "open",
+      "max_seconds": 30,
+      "text": {
+        "ta": "என்ன பிரச்சினை ஏற்பட்டது என்று சொல்லுங்கள்.",
+        "en": "Please tell us what went wrong.",
+        "hi": "कृपया बताइए क्या गलत हुआ।"
+      }
+    },
+    {
+      "id": "staff",
+      "type": "rating",
+      "scale_max": 5,
+      "text": {
+        "ta": "எங்கள் ஊழியர்களின் நடத்தையை எப்படி மதிப்பிடுவீர்கள்?",
+        "en": "How would you rate our staff's behaviour?",
+        "hi": "हमारे स्टाफ के व्यवहार को आप कैसे आंकेंगे?"
+      }
+    },
+    {
+      "id": "ontime",
+      "type": "yesno",
+      "text": {
+        "ta": "உங்கள் ஆர்டர் சரியான நேரத்தில் வந்ததா?",
+        "en": "Did your order arrive on time?",
+        "hi": "क्या आपका ऑर्डर समय पर पहुँचा?"
+      }
+    },
+    {
+      "id": "price",
+      "type": "rating",
+      "scale_max": 5,
+      "text": {
+        "ta": "கொடுத்த விலைக்கு ஏற்ற மதிப்பு கிடைத்ததா? மதிப்பிடுங்கள்.",
+        "en": "Rate how good the value for money was.",
+        "hi": "दाम के हिसाब से कितनी अच्छी वैल्यू मिली, बताइए।"
+      }
+    },
+    {
+      "id": "priority",
+      "type": "choice",
+      "text": {
+        "ta": "உங்களுக்கு மிக முக்கியமானது எது?",
+        "en": "What matters most to you?",
+        "hi": "आपके लिए सबसे ज़रूरी क्या है?"
+      },
+      "options": [
+        {
+          "label": {
+            "ta": "தரம்",
+            "en": "Quality",
+            "hi": "गुणवत्ता"
+          },
+          "keywords": [
+            "tharam",
+            "quality"
+          ]
+        },
+        {
+          "label": {
+            "ta": "விலை",
+            "en": "Price",
+            "hi": "दाम"
+          },
+          "keywords": [
+            "vilai",
+            "price",
+            "cost",
+            "rate"
+          ]
+        },
+        {
+          "label": {
+            "ta": "விரைவான டெலிவரி",
+            "en": "Fast delivery",
+            "hi": "तेज़ डिलीवरी"
+          },
+          "keywords": [
+            "delivery",
+            "vegam",
+            "fast",
+            "speed"
+          ]
+        },
+        {
+          "label": {
+            "ta": "ஊழியர் நடத்தை",
+            "en": "Staff behaviour",
+            "hi": "स्टाफ का व्यवहार"
+          },
+          "keywords": [
+            "staff",
+            "service",
+            "behaviour"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recommend",
+      "type": "yesno",
+      "text": {
+        "ta": "எங்களை உங்கள் நண்பர்களுக்குப் பரிந்துரைப்பீர்களா?",
+        "en": "Would you recommend us to your friends?",
+        "hi": "क्या आप हमें अपने दोस्तों को सुझाएँगे?"
+      }
+    },
+    {
+      "id": "suggestion",
+      "type": "open",
+      "max_seconds": 30,
+      "optional": true,
+      "text": {
+        "ta": "நாங்கள் மேம்படுத்த வேண்டியது ஏதாவது இருந்தால் சொல்லுங்கள். சொல்ல விரும்பவில்லை என்றால் ஷார்ப் பொத்தானை அழுத்தவும்.",
+        "en": "Tell us anything we should improve. Press hash to skip.",
+        "hi": "हम क्या बेहतर करें, बताइए। छोड़ने के लिए हैश दबाएँ।"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KuralPulse - Phone line</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="logo" id="logo"></span>KuralPulse <span class="muted" style="font-weight:500">Phone line</span></div>
+    <span class="spacer"></span>
+    <a class="btn small" href="/" style="text-decoration:none">Dashboard</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="phone">
+    <div id="idle">
+      <div class="card" style="margin-top:0">
+        <h2>Incoming calls</h2>
+        <p class="muted small">This page acts as the respondent's phone. When a campaign places a call it rings here; answer it and respond with your voice or the keypad, exactly as a respondent would. Use Chrome or Edge for voice recognition. The keypad works in any browser.</p>
+        <div id="env" class="small"></div>
+      </div>
+      <div id="ringing"></div>
+      <div id="none" class="empty">No calls ringing. Launch a campaign on the dashboard and calls will appear here.</div>
+    </div>
+    <div id="incall" class="hidden">
+      <div class="screen" aria-live="polite">
+        <div class="status"><span id="st-label">Connecting</span><span id="st-who"></span></div>
+        <div class="caption" id="caption" dir="auto"></div>
+        <canvas id="meter" width="400" height="44" aria-label="Microphone level"></canvas>
+        <div class="hint" id="hint"></div>
+      </div>
+      <div class="pad" id="pad" role="group" aria-label="Keypad"></div>
+      <div class="row" style="margin-top:14px;justify-content:center"><button class="danger" id="hangup">Hang up</button></div>
+    </div>
+  </div>
+</main>
+<script src="/common.js"></script>
+<script src="/line.js"></script>
+</body>
+</html>
